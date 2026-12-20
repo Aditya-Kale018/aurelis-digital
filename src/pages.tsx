@@ -1,102 +1,154 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Check,
+  Compass,
+  Layers,
+  Mail,
+  MapPin,
+  Phone,
+  Rocket,
+  Sparkles,
+  Workflow,
+} from 'lucide-react';
 import { AppLink } from './components/AppLink';
 import { BrandMark } from './components/BrandMark';
 import { PageHero } from './components/PageHero';
 import { AISection } from './components/AISection';
 import { Capabilities } from './components/Capabilities';
 import { Contact as ContactCta } from './components/Contact';
-import { GrainOverlay } from './components/GrainOverlay';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { LegalPage } from './components/LegalPage';
+import { MultiStepEnquiryForm } from './components/ContactForm';
+import {
+  Accordion,
+  BackToTop,
+  CtaBanner,
+  EditorialRow,
+  ScrollProgress,
+} from './components/EditorialUI';
+import { LazyThreeLogo } from './components/LazyThreeLogo';
+import {
+  CustomCursor,
+  Intro3DOverlay,
+  PerspectiveHeading,
+  Tilt3D,
+} from './components/MotionEffects';
 import { NavigationProvider, useNavigation } from './lib/navigation';
-import { sectionPadding, sectionToneClass } from './lib/rhythm';
-import { brand, caseStudies, serviceHighlights, servicePages, socialItems } from './lib/site';
+import {
+  brand,
+  caseStudies,
+  engagementPackages,
+  faqItems,
+  processStages,
+  serviceHighlights,
+  servicePages,
+  socialItems,
+} from './lib/site';
 import { useSeo } from './lib/seo';
-import { Reveal } from './components/Motion';
 
 type ServicePageData = (typeof servicePages)[number];
 
-const sectionLight = `${sectionToneClass.light} ${sectionPadding}`;
-const sectionDark = `${sectionToneClass.dark} ${sectionPadding}`;
-const cardDark = `surface-card-dark p-6 sm:p-7 lg:p-8`;
-const cardLight = `surface-card p-6 sm:p-7 lg:p-8`;
-const cardDarkLarge = `surface-card-dark p-6 sm:p-8 lg:p-10`;
-const cardLightLarge = `surface-card-elevated p-6 sm:p-8 lg:p-10`;
-
-function SectionCard({
-  title,
-  description,
-  href,
-}: {
-  title: string;
-  description: string;
-  href: string;
-}) {
-  return (
-    <article className={cardDarkLarge}>
-      <p className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">{title}</p>
-      <p className="surface-copy mt-5 font-body-md">{description}</p>
-      <div className="mt-8">
-        <AppLink href={href} className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container transition-colors hover:text-on-primary">
-          Read More
-        </AppLink>
-      </div>
-    </article>
-  );
-}
-
-function ArrowUpRightIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17 17 7" />
-      <path d="M7 7h10v10" />
-    </svg>
-  );
-}
-
-function StatPill({ label, value }: { label: string; value: string }) {
-  return (
-    <div className={cardDark}>
-      <p className="font-label-mono text-[10px] uppercase tracking-[0.3em] text-on-tertiary-container">{label}</p>
-      <p className="mt-4 font-headline-lg text-3xl text-on-primary">{value}</p>
-    </div>
-  );
-}
-
+/* ───────────────────────────────────────────────────────────────────────────
+   HOME PAGE
+   ─────────────────────────────────────────────────────────────────────────── */
 function HomePage() {
   useSeo(
-    'Aurelis Digital | Premium Websites, Brand Systems & AI Solutions',
-    'Aurelis Digital builds premium websites, brand systems, and AI-enabled experiences for ambitious businesses.',
+    'Aurelis Digital | Websites, Design Systems & AI Solutions',
+    'Aurelis Digital builds websites, product design systems, and practical AI solutions for ambitious brands.',
   );
 
   return (
     <>
       <Hero />
-      
-      <Capabilities tone="dark" />
+      <Capabilities />
+      <Work />
+      <AISection />
 
-      <AISection tone="light" />
+      {/* Process & FAQ Editorial Preview */}
+      <section className="border-b border-[#040C24]/12 bg-[#FAF9F6] py-20 text-[#040C24] sm:py-24">
+        <div className="editorial-container">
+          <div className="grid gap-14 lg:grid-cols-12">
+            {/* Process Summary */}
+            <div className="lg:col-span-5">
+              <PerspectiveHeading>
+                <span className="editorial-kicker block text-purple">
+                  04 / How We Work
+                </span>
+                <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl">
+                  Four deliberate stages from brief to launch.
+                </h2>
+              </PerspectiveHeading>
+              <p className="editorial-body mt-4 text-[#4A5162]">
+                Every engagement follows a transparent sequence so stakeholders review real progress at every milestone.
+              </p>
 
-      <ContactCta tone="dark" />
+              <ol className="mt-8 divide-y divide-[#040C24]/12 border-y border-[#040C24]/12">
+                {processStages.map((stage) => (
+                  <li key={stage.step} className="flex items-baseline gap-4 py-4">
+                    <span className="font-mono text-xs text-purple">{stage.step}</span>
+                    <div>
+                      <span className="font-display text-lg font-medium text-[#040C24]">
+                        {stage.title}
+                      </span>
+                      <p className="editorial-body mt-1 text-[#4A5162]">
+                        {stage.summary}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8">
+                <AppLink href="/process" className="btn-secondary">
+                  Explore our process
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </AppLink>
+              </div>
+            </div>
+
+            {/* FAQ Preview */}
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
+                <div>
+                  <span className="editorial-kicker block text-purple">
+                    Common Questions
+                  </span>
+                  <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl">
+                    Clarity before we begin.
+                  </h2>
+                </div>
+                <AppLink
+                  href="/faq"
+                  className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#040C24] transition-colors hover:text-purple"
+                >
+                  All FAQs →
+                </AppLink>
+              </div>
+
+              <Accordion items={faqItems.slice(0, 3)} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactCta dark />
     </>
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   ABOUT PAGE
+   ─────────────────────────────────────────────────────────────────────────── */
 function AboutPage() {
   useSeo(
-    'About Aurelis Digital | Strategy, Design & Build',
-    'Learn how Aurelis Digital blends strategy, design, motion, and engineering into premium digital experiences.',
+    'About Aurelis Digital | Strategy, Design & Engineering',
+    'Learn how Aurelis Digital blends strategy, editorial design, and engineering into dependable digital systems.',
   );
 
   return (
@@ -104,206 +156,288 @@ function AboutPage() {
       <PageHero
         eyebrow="About Aurelis"
         title="Designing digital companies, not just marketing sites."
-        description="Aurelis Digital is a boutique studio built for businesses that want a sharper brand presence, stronger product storytelling, and a more disciplined digital system."
-        actions={
-          <>
-            <AppLink href="/services" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-              Explore Services
-            </AppLink>
-            <AppLink href="/contact" className="rounded-full border border-outline-variant/80 px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-primary">
-              Contact Us
-            </AppLink>
-          </>
-        }
+        description="Aurelis Digital is a boutique studio built for businesses that want a sharper brand presence, stronger product storytelling, and a disciplined engineering system."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+        actions={[
+          { label: 'Explore services', href: '/services' },
+          { label: 'Start a project', href: '/contact', variant: 'secondary' },
+        ]}
         aside={
-          <div className={cardDarkLarge}>
-            <BrandMark variant="light" className="mb-8" imageClassName="max-h-[3.5rem] sm:max-h-[5.5rem] md:max-h-[11rem]" />
-            <p className="surface-copy font-body-md">
-              We partner with founders, marketing teams, and enterprise stakeholders who need a studio that can translate ambition into a premium digital presence.
+          <div className="editorial-card p-6 sm:p-8">
+            <BrandMark variant="dark" className="mb-6" imageClassName="max-h-10 w-auto" />
+            <p className="editorial-body text-[#4A5162]">
+              We partner with founders, marketing teams, and product stakeholders who need a studio capable of translating ambition into durable software.
             </p>
           </div>
         }
       />
-      <section data-surface-tone="dark" className={`${sectionToneClass.dark} ${sectionPadding}`}>
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div className={cardDarkLarge}>
-            <h2 className="surface-title font-headline-lg text-4xl">What we believe</h2>
-            <div className="surface-copy mt-8 space-y-6">
-              <p>Great digital work is not loud by default. It is clear, confident, and deeply considered.</p>
-              <p>Brand and product should not fight each other. The best systems make strategy, visuals, and motion feel like one language.</p>
-              <p>Premium is not decoration. It is the removal of friction, confusion, and generic decisions.</p>
+
+      {/* Editorial Narrative */}
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          <EditorialRow dark index="01" label="What we believe">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+              Clarity outlasts decoration.
+            </h2>
+            <div className="mt-5 space-y-4">
+              <p className="editorial-body text-[#C2C8D8]">
+                Great digital work is not loud by default. It is clear, structured, and deeply considered.
+              </p>
+              <p className="editorial-body text-[#C2C8D8]">
+                Brand and product should never fight each other. The strongest systems make positioning, typography, and interaction feel like one unified language.
+              </p>
+              <p className="editorial-body text-[#C2C8D8]">
+                Quality means removing friction, ambiguity, and generic compromises from the user journey.
+              </p>
             </div>
-          </div>
-          <div className={cardDarkLarge}>
-            <h2 className="surface-title font-headline-lg text-4xl">Our approach</h2>
-            <div className="mt-8 grid gap-5">
-              {['Discovery and positioning', 'Design systems and motion language', 'Front-end build and QA', 'Launch support and iteration'].map((item, index) => (
-                <div key={item} className="flex items-center gap-4 rounded-2xl border border-white/12 bg-white/10 p-4 text-on-primary backdrop-blur">
-                  <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="surface-copy">{item}</span>
+          </EditorialRow>
+
+          <EditorialRow dark index="02" label="Our approach">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+              Built in tight, transparent milestones.
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {processStages.map((stage) => (
+                <div
+                  key={stage.step}
+                  className="editorial-card p-5"
+                >
+                  <span className="font-mono text-xs text-purple-soft">{stage.step}</span>
+                  <h3 className="mt-2 font-display text-lg font-medium text-[#FAF9F6]">
+                    {stage.title}
+                  </h3>
+                  <p className="editorial-body mt-2 text-[#C2C8D8]">
+                    {stage.summary}
+                  </p>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-      <section data-surface-tone="light" className={`${sectionToneClass.light} ${sectionPadding}`}>
-        <div className="grid gap-6 md:grid-cols-3">
-          <StatPill label="Creative direction" value="Strategy" />
-          <StatPill label="Interface systems" value="Clarity" />
-          <StatPill label="Launch posture" value="Premium" />
+          </EditorialRow>
         </div>
       </section>
 
-      <section
-        data-surface-tone="dark"
-        className={`${sectionToneClass.dark} ${sectionPadding}`}
-      >
-        <div className="text-center mb-16">
-          <p className="font-label-mono text-[11px] uppercase tracking-[0.28em] text-on-tertiary-container">
-            Leadership
-          </p>
-
-          <h2 className="mt-4 font-headline-lg text-5xl text-on-primary">
-            The People Behind Aurelis
-          </h2>
-
-          <p className="surface-copy mt-6 max-w-2xl mx-auto">
-            Aurelis Digital is led by a small founding team passionate about building
-            premium digital experiences, modern web products, and AI-powered
-            solutions.
-          </p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          <AppLink
-            href="https://soham.aurelis-digital.com/"
-            target="_blank"
-            className={`${cardDarkLarge} people-card-hover group relative block`}
-          >
-            <div className="w-14 h-[2px] bg-primary rounded-full mb-8" />
-
-            <h3 className="font-headline-lg text-3xl text-on-primary">
-              Soham Kale
-            </h3>
-
-            <p className="mt-3 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">
-              Founder & CTO
-            </p>
-
-            <p className="surface-copy mt-6">
-              Drives AI innovation, intelligent automation, and emerging technologies,
-              creating practical solutions that help businesses grow and scale.
-            </p>
-
-            <div className="mt-6 flex items-center gap-2 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container transition-colors duration-300 group-hover:text-on-primary">
-              Visit Profile
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </div>
-          </AppLink>
-          <AppLink
-            href="https://aditya.aurelis-digital.com/"
-            target="_blank"
-            className={`${cardDarkLarge} people-card-hover group relative block`}
-          >
-            <div className="w-14 h-[2px] bg-primary rounded-full mb-8" />
-
-            <h3 className="font-headline-lg text-3xl text-on-primary">
-              Aditya Kale
-            </h3>
-
-            <p className="mt-3 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">
-              Founder & CEO
-            </p>
-
-            <p className="surface-copy mt-6">
-              Leads strategy, software architecture, and design systems, UI/UX design,
-              building scalable digital products with a strong focus on innovation and technical excellence.
-            </p>
-
-            <div className="mt-6 flex items-center gap-2 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container transition-colors duration-300 group-hover:text-on-primary">
-              Visit Profile
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </div>
-          </AppLink>
-
-
-          <div className={`${cardDarkLarge} people-card-hover`}>
-            <div className="w-14 h-[2px] bg-primary rounded-full mb-8" />
-
-            <h3 className="font-headline-lg text-3xl text-on-primary">
-              Mayur Kaithwas
-            </h3>
-
-            <p className="mt-3 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">
-              Co-Founder
-            </p>
-
-            <p className="surface-copy mt-6">
-              Specializes in full-stack engineering, building modern frontend experiences
-              and scalable backend systems with performance and reliability at the core.
+      {/* Leadership Section (Light) */}
+      <section data-theme="light" className="border-t border-[#0B0B1A]/12 bg-[#FAF9F6] py-20 text-[#0B0B1A] sm:py-24">
+        <div className="editorial-container">
+          <div className="max-w-2xl pb-12">
+            <p className="editorial-kicker text-purple">Leadership</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
+              The people behind Aurelis.
+            </h2>
+            <p className="editorial-body mt-4 text-[#4A5162]">
+              Aurelis Digital is led by a focused founding team across product strategy, interface design, full-stack engineering, and practical AI systems.
             </p>
           </div>
 
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                name: 'Soham Kale',
+                role: 'Founder & CTO',
+                bio: 'Drives AI innovation, intelligent automation, and emerging technologies, building practical systems that help businesses scale.',
+                href: 'https://soham.aurelis-digital.com/',
+              },
+              {
+                name: 'Aditya Kale',
+                role: 'Founder & CEO',
+                bio: 'Leads product strategy, software architecture, and UI/UX design systems with a focus on clarity and technical excellence.',
+                href: 'https://aditya.aurelis-digital.com/',
+              },
+              {
+                name: 'Mayur Kaithwas',
+                role: 'Co-Founder - CGO',
+                bio: 'Specializes in full-stack engineering, building modern front-end experiences and reliable backend systems.',
+                href: '',
+              },
+            ].map((member) => (
+              <div key={member.name}>
+                <Tilt3D className="h-full">
+                  <article className="editorial-card editorial-card-interactive flex h-full flex-col justify-between p-8">
+                  <div>
+                    <div className="h-[2px] w-10 bg-purple" />
+                    <h3 className="mt-6 font-display text-2xl font-medium text-[#0B0B1A]">
+                      {member.name}
+                    </h3>
+                    <p className="editorial-kicker mt-2 text-purple">{member.role}</p>
+                    <p className="editorial-body mt-5 text-[#4A5162]">{member.bio}</p>
+                  </div>
+
+                  <div className="mt-8 border-t border-[#0B0B1A]/12 pt-5">
+                    {member.href ? (
+                      <AppLink
+                        href={member.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0B0B1A] transition-colors hover:text-purple"
+                      >
+                        Visit Profile
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                      </AppLink>
+                    ) : (
+                      <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4A5162]">
+                        Full-Stack Engineering
+                      </span>
+                    )}
+                  </div>
+                </article>
+                </Tilt3D>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
+      <CtaBanner dark />
     </>
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   SERVICES PAGE
+   ─────────────────────────────────────────────────────────────────────────── */
 function ServicesPage() {
   useSeo(
     'Services | Aurelis Digital',
-    'Strategy systems, product design, motion direction, and launch execution from Aurelis Digital.',
+    'Strategy systems, product design, custom websites, and AI automation from Aurelis Digital.',
   );
+
+  const categories = ['All', 'Websites', 'Product', 'AI & Automation'] as const;
+  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>('All');
+
+  const filtered =
+    activeCategory === 'All'
+      ? servicePages
+      : servicePages.filter((s) => s.category === activeCategory);
+
+  const iconMap = {
+    'premium-websites': Compass,
+    'web-applications': Layers,
+    'ai-agents': Bot,
+    'business-automation': Workflow,
+    'landing-pages': Rocket,
+  } as const;
 
   return (
     <>
       <PageHero
         eyebrow="Services"
-        title="Everything you need to launch like a premium brand."
-        description="Aurelis Digital designs and builds the digital layer your business needs to compete at enterprise level."
-        actions={
-          <>
-            <AppLink href="/contact" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-              Schedule Consultation
-            </AppLink>
-          </>
-        }
+        title="Everything required to launch like a category leader."
+        description="Aurelis Digital designs and engineers the brand, web, and automation layers your business needs to operate at full clarity."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+        actions={[
+          { label: 'Schedule consultation', href: '/contact' },
+          { label: 'View engagement tiers', href: '/pricing', variant: 'secondary' },
+        ]}
       />
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {servicePages.map((service) => (
-            <div key={service.slug}>
-              <SectionCard
-                title={service.eyebrow}
-                description={service.description}
-                href={`/services/${service.slug}`}
-              />
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          {/* Category Filter */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#FAF9F6]/15 pb-6">
+            <span className="editorial-kicker text-[#C2C8D8]">Filter by discipline</span>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Service categories">
+              {categories.map((cat) => {
+                const selected = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`min-h-[40px] rounded-[6px] border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                      selected
+                        ? 'border-purple bg-purple text-white'
+                        : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Flat 1px-bordered Service Cards with subtle 3D hover tilt */}
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((service) => {
+              const Icon = iconMap[service.slug] ?? Compass;
+              return (
+                <div key={service.slug}>
+                  <Tilt3D className="h-full">
+                    <article className="editorial-card editorial-card-interactive flex h-full flex-col justify-between p-8">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#FAF9F6]/20 bg-[#0D0E1F] text-purple-soft">
+                          <Icon className="h-5 w-5" strokeWidth={1.5} />
+                        </span>
+                        <span className="rounded-full border border-[#FAF9F6]/15 bg-[#0D0E1F] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C2C8D8]">
+                          {service.category}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-6 font-display text-2xl font-medium text-[#FAF9F6]">
+                        {service.eyebrow}
+                      </h2>
+                      <p className="editorial-body mt-3 text-[#C2C8D8]">
+                        {service.description}
+                      </p>
+
+                      <ul className="mt-6 space-y-2 border-t border-[#FAF9F6]/15 pt-5 text-[15px] text-[#FAF9F6]">
+                        {service.deliverables.slice(0, 3).map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="h-4 w-4 shrink-0 text-purple-soft" strokeWidth={1.75} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-8 border-t border-[#FAF9F6]/15 pt-5">
+                      <AppLink
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-purple-soft hover:text-[#FAF9F6]"
+                      >
+                        Explore {service.eyebrow}
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </AppLink>
+                    </div>
+                  </article>
+                  </Tilt3D>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Core Pillars */}
+      <section className="border-t border-[#040C24]/12 bg-[#F3F2EE] py-16 text-[#040C24] sm:py-20">
+        <div className="editorial-container grid gap-8 md:grid-cols-3">
+          {serviceHighlights.map((highlight) => (
+            <div key={highlight.title} className="border-t border-[#040C24]/20 pt-6">
+              <span className="font-mono text-xs text-purple">{highlight.number}</span>
+              <h3 className="mt-3 font-display text-xl font-medium text-[#040C24]">
+                {highlight.title}
+              </h3>
+              <p className="editorial-body mt-2 text-[#4A5162]">{highlight.description}</p>
             </div>
           ))}
         </div>
       </section>
-      <section data-surface-tone="light" className={sectionLight}>
-        <div className="grid gap-6 md:grid-cols-3">
-          {serviceHighlights.map((service) => (
-            <div key={service.title} className={cardDarkLarge}>
-              <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">{service.title}</span>
-              <p className="surface-copy mt-6 font-body-md">{service.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
+      <CtaBanner dark />
     </>
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   SERVICE DETAIL PAGE (Fixes the severe dark-on-dark contrast bug!)
+   ─────────────────────────────────────────────────────────────────────────── */
 function ServiceDetailPage({ service }: { service: ServicePageData }) {
   useSeo(
     `${service.eyebrow} | Aurelis Digital`,
-    `${service.title} from Aurelis Digital. Premium strategy, design, and production support for ambitious teams.`,
+    `${service.title} from Aurelis Digital. Strategy, design, and engineering support.`,
   );
 
   const darkHero = service.slug === 'ai-agents' || service.slug === 'business-automation';
@@ -315,216 +449,244 @@ function ServiceDetailPage({ service }: { service: ServicePageData }) {
         eyebrow={service.eyebrow}
         title={service.title}
         description={service.description}
-        actions={
-          <>
-            <AppLink
-              href="/contact"
-              className={`rounded-full px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] ${darkHero ? 'bg-on-primary text-primary' : 'bg-primary text-on-primary'
-                }`}
-            >
-              Book Discovery Call
-            </AppLink>
-          </>
-        }
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services', href: '/services' },
+          { label: service.eyebrow },
+        ]}
+        actions={[{ label: 'Book discovery call', href: '/contact' }]}
         aside={
-          <div className={darkHero ? cardLightLarge : cardDarkLarge}>
-            <p className="font-label-mono text-[10px] uppercase tracking-[0.3em] text-secondary">Engagement focus</p>
-            <div className="surface-copy mt-6 space-y-4 text-sm">
+          <div
+            className={`rounded-[10px] border p-6 ${
+              darkHero
+                ? 'border-[#FAF9F6]/15 bg-[#0B0D18] text-[#FAF9F6]'
+                : 'border-[#040C24]/15 bg-white text-[#040C24]'
+            }`}
+          >
+            <p
+              className={`editorial-kicker ${
+                darkHero ? 'text-purple-soft' : 'text-purple'
+              }`}
+            >
+              Engagement Focus
+            </p>
+            <ul className="mt-5 divide-y divide-current/12">
               {service.deliverables.map((item) => (
-                <div key={item} className={`rounded-2xl border px-4 py-3 ${darkHero ? 'border-outline-variant/40 bg-white/72' : 'border-white/12 bg-white/8 text-on-primary'}`}>
-                  {item}
-                </div>
+                <li key={item} className="flex items-center gap-3 py-3 text-[15px]">
+                  <Check
+                    className={`h-4 w-4 shrink-0 ${
+                      darkHero ? 'text-purple-soft' : 'text-purple'
+                    }`}
+                    strokeWidth={1.75}
+                  />
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         }
       />
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className={`lg:col-span-7 ${cardLightLarge}`}>
-            <h2 className="surface-title font-headline-lg text-4xl">What this service covers</h2>
-            <p className="surface-copy mt-6 max-w-3xl font-body-lg text-body-lg">{service.overview}</p>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {service.deliverables.map((item) => (
-                <div key={item} className="rounded-3xl border border-outline-variant/40 bg-white/72 p-6">
-                  <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-secondary">Deliverable</p>
-                  <p className="surface-copy mt-4 font-body-md">{item}</p>
+
+      {/* High-contrast light editorial breakdown */}
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          <EditorialRow dark index="01" label="Overview">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+              What this service covers
+            </h2>
+            <p className="editorial-body mt-4 text-[#C2C8D8]">{service.overview}</p>
+          </EditorialRow>
+
+          <EditorialRow dark index="02" label="Deliverables">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+              Tangible outputs
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {service.deliverables.map((item, idx) => (
+                <div key={item} className="editorial-card p-5">
+                  <span className="font-mono text-xs text-purple-soft">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p className="mt-2 font-display text-lg font-medium text-[#FAF9F6]">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
-          </div>
-          <div className={`lg:col-span-5 ${cardLightLarge}`}>
-            <h2 className="surface-title font-headline-lg text-4xl">Expected outcomes</h2>
-            <div className="mt-8 space-y-4">
+          </EditorialRow>
+
+          <EditorialRow dark index="03" label="Expected Outcomes">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+              Built for measurable impact
+            </h2>
+            <ul className="mt-6 divide-y divide-[#040C24]/12 border-y border-[#FAF9F6]/15">
               {service.outcomes.map((item) => (
-                <div key={item} className="rounded-2xl border border-outline-variant/40 bg-white/72 p-5">
-                  <p className="surface-copy">{item}</p>
-                </div>
+                <li
+                  key={item}
+                  className="flex items-center gap-3 py-4 font-display text-lg font-medium text-[#FAF9F6]"
+                >
+                  <Check className="h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.75} />
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
-            <div className="mt-10 rounded-[28px] border border-outline-variant/40 bg-white/72 p-6">
-              <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-secondary">Next step</p>
-              <p className="surface-copy mt-4">
-                Share the scope and timeline in the contact form. We’ll respond with the cleanest next move.
-              </p>
-              <AppLink
-                href={service.cta}
-                className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary"
-              >
-                Start the conversation
-              </AppLink>
-            </div>
-          </div>
+            </ul>
+          </EditorialRow>
         </div>
       </section>
-      <section data-surface-tone="light" className={sectionLight}>
-        <div className="grid gap-6 md:grid-cols-4">
-          {[
-            'Discovery and framing',
-            'Information architecture and system design',
-            'Build, content integration, and QA',
-            'Launch support and refinement',
-          ].map((step, index) => (
-            <div key={step} className={cardDark}>
-              <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-secondary">
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <p className="surface-copy mt-4 font-body-md">{step}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
+      <CtaBanner dark={false} />
     </>
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   WORK & CASE STUDY PAGES
+   ─────────────────────────────────────────────────────────────────────────── */
 function WorkPage() {
   useSeo(
     'Work | Aurelis Digital',
-    'Selected case studies and premium digital experiences by Aurelis Digital.',
+    'Selected case studies and client digital experiences engineered by Aurelis Digital.',
   );
+
+  const filters = ['All', 'Websites', 'Design Systems', 'AI & Automation'] as const;
+  const [filter, setFilter] = useState<(typeof filters)[number]>('All');
+
+  const items =
+    filter === 'All'
+      ? caseStudies
+      : caseStudies.filter((item) => item.category === filter);
 
   return (
     <>
       <PageHero
-        eyebrow="Work"
-        title="Selected work with business outcomes in mind."
-        description="Aurelis Digital creates polished systems that balance visual distinction with clarity, conversion, and trust."
-        actions={
-          <AppLink
-            href="/contact"
-            className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary"
-          >
-            Book Discovery Call
-          </AppLink>
-        }
+        eyebrow="Work Archive"
+        title="Selected work built for clarity and trust."
+        description="A curated archive of digital systems balancing editorial distinction with everyday usability and performance."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Work' }]}
+        actions={[{ label: 'Start a project', href: '/contact' }]}
       />
 
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="space-y-16">
-          {caseStudies.map((item, index) => (
-            <div key={item.slug}>
-              <Reveal delay={index * 0.06}>
-                <motion.div
-                  className={`${cardDarkLarge} grid gap-10 lg:grid-cols-12 lg:items-center`}
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  transition={{
-                    duration: 0.28,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  {/* Image */}
-                  <div
-                    className={`lg:col-span-7 ${
-                      index % 2 === 1 ? 'lg:order-2' : ''
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#FAF9F6]/15 pb-6">
+            <span className="editorial-kicker text-[#C2C8D8]">Filter archive</span>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Work categories">
+              {filters.map((cat) => {
+                const selected = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setFilter(cat)}
+                    className={`min-h-[40px] rounded-[6px] border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                      selected
+                        ? 'border-purple bg-purple text-white'
+                        : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft'
                     }`}
                   >
-                    <AppLink
-                      href={`/work/${item.slug}`}
-                      className="group block"
-                    >
-                      <div className="relative aspect-[16/9] overflow-hidden rounded-[36px] border border-white/6 bg-[#0f1114]">
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {items.length === 0 ? (
+            <div className="editorial-card mt-12 p-12 text-center">
+              <p className="editorial-kicker text-purple-soft">Archive Filter</p>
+              <h2 className="mt-3 font-display text-2xl font-medium text-[#FAF9F6]">
+                No public case studies in {filter} yet.
+              </h2>
+              <p className="editorial-body mx-auto mt-3 text-[#C2C8D8]">
+                Additional client builds in this category are available on request during a discovery call.
+              </p>
+              <div className="mt-6 flex justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setFilter('All')}
+                  className="btn-secondary-inverse"
+                >
+                  Show all work
+                </button>
+                <AppLink href="/contact" className="btn-primary">
+                  Request private samples
+                </AppLink>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-12 space-y-12">
+              {items.map((item) => (
+                <article
+                  key={item.slug}
+                  className="editorial-card editorial-card-interactive grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center"
+                >
+                  <div className="lg:col-span-7">
+                    <AppLink href={`/work/${item.slug}`} className="group block overflow-hidden rounded-[6px]">
+                      <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#0D0E1F]">
                         <img
                           src={item.image}
-                          alt={item.title}
+                          alt={item.caption}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
-
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                        <div className="absolute left-8 top-8 rounded-full border border-[#D4AF37]/25 bg-[#191919]/90 px-5 py-2.5 font-label-mono text-[10px] uppercase tracking-[0.28em] text-[#D4AF37] backdrop-blur transition-all duration-300 group-hover:border-[#D4AF37]/60 group-hover:bg-[#222]">
-                          View Case Study
-                        </div>
                       </div>
                     </AppLink>
                   </div>
 
-                  {/* Content */}
-                  <div
-                    className={`lg:col-span-5 ${
-                      index % 2 === 1 ? 'lg:order-1' : ''
-                    }`}
-                  >
-                    {/* Label */}
-                    <p className="mt-10 font-label-mono text-[11px] uppercase tracking-[0.24em] text-[#D4AF37] tracking-[0.35em]">
+                  <div className="lg:col-span-5">
+                    <span className="inline-flex rounded-full border border-purple-soft/40 bg-purple/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-purple-soft">
                       {item.label}
-                    </p>
-
-                    {/* Title */}
-                    <h2 className="mt-2 font-headline-lg text-3xl sm:text-4xl lg:text-6xl  font-light leading-[1.05] leading-tight text-on-primary">
+                    </span>
+                    <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
                       {item.title}
                     </h2>
+                    <p className="editorial-body mt-4 text-[#C2C8D8]">{item.description}</p>
 
-                    {/* Description */}
-                    <p className="mt-2 max-w-xl text-base sm:text-lg lg:text-[1.55rem] leading-relaxed lg:leading-[2.25rem] text-[#B7B3AA]">
-                      {item.description}
-                    </p>
-
-                    {/* Stats */}
-                    <div className="mt-10 flex flex-wrap gap-5">
+                    <div className="mt-6 flex flex-wrap gap-2">
                       {item.stats.map((stat) => (
                         <span
                           key={stat}
-                          className="rounded-full border flex items-center rounded-full border border-[#D4AF37]/20 bg-[#1A1A1A] px-7 py-4 font-label-mono text-[12px] tracking-[0.06em] text-[#E4C788] transition-all duration-300 hover:border-[#D4AF37]/45 hover:bg-[] px-5 py-3 font-label-mono text-[11px] uppercase tracking-[0.18em] text-on-primary transition-all duration-300 hover:border-primary/50 hover:bg-primary/12"
+                          className="rounded-full border border-[#FAF9F6]/20 bg-[#0D0E1F] px-3 py-1 font-mono text-[11px] text-[#FAF9F6]"
                         >
                           {stat}
                         </span>
                       ))}
                     </div>
 
-                    {/* CTA */}
-                    <div  className="mt-8 inline-block border-b border-[#D4AF37]/35 pb-0">
-                      <AppLink
-                        href={`/work/${item.slug}`}
-                       className="inline-flex items-center gap-3 font-label-mono text-[11px] uppercase tracking-[0.30em] gap-4 text-[12px] tracking-[0.34em] text-[#D4AF37] transition-all duration-300 hover:gap-6"
-                      >
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                      <AppLink href={`/work/${item.slug}`} className="btn-primary">
                         Read Case Study
-                        <span className="text-2xl transition-transform duration-300 group-hover:translate-x-2">
-                           →
-                        </span>
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                      </AppLink>
+                      <AppLink
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary-inverse"
+                      >
+                        Visit Site
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                       </AppLink>
                     </div>
-                    <div>
-                      <br>
-                      </br>
-                      <br>
-                      </br>
-                    </div>
                   </div>
-                </motion.div>
-              </Reveal>
+                </article>
+              ))}
             </div>
-          ))}
+          )}
         </div>
       </section>
+
+      <CtaBanner dark={false} />
     </>
   );
 }
+
 function CaseStudyPage({ caseStudy }: { caseStudy: (typeof caseStudies)[number] }) {
   useSeo(
     `${caseStudy.title} | Aurelis Digital Case Study`,
-    `${caseStudy.title} case study by Aurelis Digital. Project overview, challenge, solution, technology stack, and outcomes.`,
+    `${caseStudy.title} case study by Aurelis Digital. Project overview, challenge, solution, and stack.`,
   );
 
   return (
@@ -532,113 +694,296 @@ function CaseStudyPage({ caseStudy }: { caseStudy: (typeof caseStudies)[number] 
       <PageHero
         eyebrow={caseStudy.label}
         title={caseStudy.title}
-        description={caseStudy.overview}
-        actions={
-          <>
-            <AppLink href="/contact" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-              Book Discovery Call
-            </AppLink>
-            <AppLink href={caseStudy.link} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-              Visit Site
-            </AppLink>
-          </>
-        }
+        description={caseStudy.description}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Work', href: '/work' },
+          { label: caseStudy.title },
+        ]}
+        actions={[
+          { label: 'Start a similar project', href: '/contact' },
+          { label: 'Visit live site', href: caseStudy.link, variant: 'secondary' },
+        ]}
         aside={
-          <div className={cardDarkLarge}>
-            <div className="overflow-hidden rounded-[24px] border border-outline-variant/30 bg-white/72">
-              <img alt={caseStudy.title} className="h-full w-full object-cover" loading="lazy" src={caseStudy.image} />
-            </div>
-            <div className="mt-6 grid gap-3">
+          <div className="editorial-card p-6">
+            <p className="editorial-kicker text-purple">Key Focus Areas</p>
+            <ul className="mt-4 divide-y divide-[#040C24]/10">
               {caseStudy.stats.map((stat) => (
-                <div key={stat} className="rounded-2xl border border-outline-variant/40 bg-white/72 px-4 py-3 font-body-md">
-                  <span className="text-[#283145]">{stat}</span>
-                </div>
+                <li key={stat} className="py-3 font-display text-base font-medium text-[#040C24]">
+                  {stat}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         }
       />
-      <section data-surface-tone="light" className={sectionLight}>
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <article className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Project Overview</h2>
-              <p className="surface-copy mt-6 font-body-lg text-body-lg">{caseStudy.overview}</p>
-            </article>
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <article className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Outcome</h2>
-              <p className="surface-copy mt-6">{caseStudy.outcome}</p>
-            </article>
-          </Reveal>
-          <Reveal className="lg:col-span-6">
-            <article className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Challenge</h2>
-              <p className="surface-copy mt-6 font-body-lg text-body-lg">{caseStudy.challenge}</p>
-            </article>
-          </Reveal>
-          <Reveal className="lg:col-span-6">
-            <article className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Solution</h2>
-              <p className="surface-copy mt-6 font-body-lg text-body-lg">{caseStudy.solution}</p>
-            </article>
-          </Reveal>
+
+      {/* Full-width editorial visual with caption */}
+      <section data-theme="dark" className="border-b border-[#FAF9F6]/15 bg-[#0D0E1F] py-12 sm:py-16">
+        <div className="editorial-container">
+          <figure className="editorial-card p-3 sm:p-4">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-[6px] bg-[#0D0E1F]">
+              <img
+                src={caseStudy.image}
+                alt={caseStudy.caption}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 border-t border-[#FAF9F6]/15 pt-3 font-mono text-xs uppercase tracking-[0.16em] text-[#C2C8D8]">
+              {caseStudy.caption}
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <article className={cardLight}>
-              <div className="rounded-[26px] border border-outline-variant/30 bg-white/72 p-4">
-                <img alt={`${caseStudy.title} mockup`} className="h-full w-full rounded-[20px] object-cover" loading="lazy" src={caseStudy.image} />
-              </div>
-            </article>
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <article className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Technology Stack</h2>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {caseStudy.stack.map((item) => (
-                  <span key={item} className="rounded-full border border-outline-variant/40 bg-white/72 px-4 py-2 text-xs font-label-mono text-secondary">
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-10 rounded-[24px] border border-dashed border-outline-variant/50 bg-white/65 p-6">
-                <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-secondary">Outcome</p>
-                <p className="text-[#283145] mt-4 font-body-md">{caseStudy.outcome}</p>
-              </div>
-            </article>
-          </Reveal>
+
+      {/* Two-column editorial narrative (no boxed cards, no duplicated Outcome) */}
+      <section className="bg-[#FAF9F6] py-12 text-[#040C24] sm:py-16">
+        <div className="editorial-container">
+          <EditorialRow index="01" label="Overview">
+            <p className="editorial-body text-[#040C24]">{caseStudy.overview}</p>
+          </EditorialRow>
+
+          <EditorialRow index="02" label="Challenge">
+            <p className="editorial-body text-[#4A5162]">{caseStudy.challenge}</p>
+          </EditorialRow>
+
+          <EditorialRow index="03" label="Solution">
+            <p className="editorial-body text-[#4A5162]">{caseStudy.solution}</p>
+          </EditorialRow>
+
+          <EditorialRow index="04" label="Technology Stack">
+            <div className="flex flex-wrap gap-2">
+              {caseStudy.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-[#040C24]/15 bg-white px-4 py-1.5 font-mono text-xs text-[#040C24]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </EditorialRow>
+
+          <EditorialRow index="05" label="Outcome">
+            <blockquote className="border-l-2 border-purple pl-6 font-display text-2xl font-medium leading-snug text-[#040C24]">
+              {caseStudy.outcome}
+            </blockquote>
+          </EditorialRow>
         </div>
       </section>
+
+      <CtaBanner dark />
     </>
   );
 }
 
 function ProjectNotFoundPage() {
-  useSeo('Project Not Found | Aurelis Digital', 'The case study you are looking for could not be found. Return to the work archive to explore available projects.');
+  useSeo(
+    'Project Not Found | Aurelis Digital',
+    'The case study you are looking for could not be found.',
+  );
 
   return (
     <>
       <PageHero
         eyebrow="Work"
-        title="Project not found"
-        description="The case study you’re looking for is not available. Return to the work archive to view published projects."
-        actions={
-          <AppLink href="/work" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-            Return to work
-          </AppLink>
+        title="Project not found."
+        description="The case study you requested is not published or the URL has changed. Return to our archive to browse live work."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Work', href: '/work' },
+          { label: 'Not Found' },
+        ]}
+        actions={[{ label: 'Return to work', href: '/work' }]}
+      />
+      <CtaBanner dark={false} />
+    </>
+  );
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   PROCESS, PRICING, FAQ, AI SOLUTIONS
+   ─────────────────────────────────────────────────────────────────────────── */
+function ProcessPage() {
+  useSeo(
+    'Process | Aurelis Digital',
+    'How Aurelis Digital takes projects from discovery framing to production launch.',
+  );
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Process"
+        title="A disciplined four-stage delivery model."
+        description="Designed to remove surprises. You review real architecture, visual systems, and live staging builds at every stage."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Process' }]}
+        actions={[
+          { label: 'Start a project', href: '/contact' },
+          { label: 'View pricing', href: '/pricing', variant: 'secondary' },
+        ]}
+        aside={
+          <div className="editorial-card h-56 overflow-hidden bg-[#F3F2EE] p-3">
+            <LazyThreeLogo mode="pose" className="h-full w-full" />
+          </div>
         }
       />
-      <section data-surface-tone="light" className={`${sectionToneClass.light} ${sectionPadding}`}>
-        <div className="grid gap-10 text-center">
-          <p className="surface-copy mx-auto max-w-3xl">
-            This case study either does not exist yet or the URL is incorrect. Browse the archive to explore the projects that are currently published.
-          </p>
+
+      <section data-theme="dark" className="bg-[#0D0E1F] py-12 text-[#FAF9F6] sm:py-16">
+        <div className="editorial-container">
+          {processStages.map((stage) => (
+            <div key={stage.step}>
+              <EditorialRow dark index={stage.step} label={stage.title}>
+                <p className="editorial-body text-[#FAF9F6]">{stage.summary}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {stage.artifacts.map((artifact) => (
+                    <span
+                      key={artifact}
+                      className="rounded-full border border-[#FAF9F6]/25 bg-[#181830] px-3.5 py-1 font-mono text-xs text-[#FAF9F6]"
+                    >
+                      {artifact}
+                    </span>
+                  ))}
+                </div>
+              </EditorialRow>
+            </div>
+          ))}
         </div>
       </section>
+
+      <CtaBanner dark={false} />
+    </>
+  );
+}
+
+function PricingPage() {
+  useSeo(
+    'Pricing & Engagements | Aurelis Digital',
+    'Scope-based engagement models for websites, design systems, and AI engineering at Aurelis Digital.',
+  );
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Engagements"
+        title="Transparent scope models tailored to what you need."
+        description="Every engagement is scoped clearly around deliverables, integrations, and timeline, never bloated with unnecessary retainer hours."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]}
+        actions={[{ label: 'Request custom quote', href: '/contact' }]}
+      />
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          <div className="grid gap-6 lg:grid-cols-3">
+            {engagementPackages.map((pkg) => {
+              const isFeatured = 'featured' in pkg && pkg.featured;
+              return (
+                <div key={pkg.id}>
+                  <Tilt3D className="h-full">
+                    <article
+                      className={`editorial-card flex h-full flex-col justify-between p-8 ${
+                      isFeatured ? 'border-purple' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="editorial-kicker text-purple-soft">{pkg.eyebrow}</span>
+                        {isFeatured && (
+                          <span className="rounded-full border border-purple-soft/40 bg-purple/20 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-purple-soft">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="mt-4 font-display text-2xl font-semibold text-[#FAF9F6]">
+                        {pkg.title}
+                      </h2>
+                      <p className="editorial-body mt-3 text-[#C2C8D8]">{pkg.subtitle}</p>
+
+                      <div className="mt-6 border-y border-[#FAF9F6]/15 py-4">
+                        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#FAF9F6]">
+                          {pkg.pricingNote}
+                        </p>
+                      </div>
+
+                      <ul className="mt-6 space-y-3 text-[15px] text-[#FAF9F6]">
+                        {pkg.features.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2.5">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-purple-soft" strokeWidth={1.75} />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-8 pt-4">
+                      <AppLink
+                        href="/contact"
+                        className={isFeatured ? 'btn-primary w-full' : 'btn-secondary-inverse w-full'}
+                      >
+                        {pkg.ctaLabel}
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                      </AppLink>
+                    </div>
+                  </article>
+                  </Tilt3D>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner dark={false} />
+    </>
+  );
+}
+
+function FAQPage() {
+  useSeo(
+    'FAQ | Aurelis Digital',
+    'Frequently asked questions about Aurelis Digital services, process, ownership, and AI workflows.',
+  );
+
+  const cats = ['All', 'Process', 'Scope', 'AI & Automation', 'Engineering', 'Getting Started'] as const;
+  const [selected, setSelected] = useState<(typeof cats)[number]>('All');
+
+  const items =
+    selected === 'All' ? faqItems : faqItems.filter((item) => item.category === selected);
+
+  return (
+    <>
+      <PageHero
+        eyebrow="FAQ"
+        title="Questions answered clearly."
+        description="Everything clients typically ask before starting a website, product system, or AI engineering engagement."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+        actions={[{ label: 'Ask a specific question', href: '/contact' }]}
+      />
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container max-w-4xl">
+          <div className="mb-8 flex flex-wrap gap-2">
+            {cats.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelected(cat)}
+                className={`min-h-[40px] rounded-[6px] border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                  selected === cat
+                    ? 'border-purple bg-purple text-white'
+                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft-soft'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <Accordion dark items={items} />
+        </div>
+      </section>
+
+      <CtaBanner dark={false} />
     </>
   );
 }
@@ -646,144 +991,178 @@ function ProjectNotFoundPage() {
 function AISolutionsPage() {
   useSeo(
     'AI Solutions | Aurelis Digital',
-    'AI strategy, content orchestration, and automation systems tailored for premium digital teams.',
+    'AI strategy, content orchestration, and human-guided automation systems from Aurelis Digital.',
   );
+
+  const useCases = [
+    {
+      id: 'workflow',
+      label: 'Workflow Automation',
+      headline: 'Eliminate manual handoffs across operations.',
+      body: 'From lead routing and client onboarding to structured reporting, we connect your core tools with deterministic fallbacks and error monitoring.',
+      points: [
+        'Automated intake & structured CRM routing',
+        'Validation & human escalation triggers',
+        'Clean audit trails with zero brittle scripts',
+      ],
+    },
+    {
+      id: 'content',
+      label: 'Content Systems',
+      headline: 'Generate drafts without losing editorial tone.',
+      body: 'We pair domain-specific style guides with approval gates so marketing and product teams ship accurate, brand-aligned material faster.',
+      points: [
+        'Brand voice & terminology constraints',
+        'Side-by-side editorial review interfaces',
+        'Structured CMS publishing workflows',
+      ],
+    },
+    {
+      id: 'insights',
+      label: 'Insight Layers',
+      headline: 'Turn scattered operational data into clear briefs.',
+      body: 'Summarize customer enquiries, support logs, and project metrics into digestible executive snapshots ready for action.',
+      points: [
+        'Structured synthesis from verified sources',
+        'Clear citation & source linking',
+        'Scheduled team summaries',
+      ],
+    },
+  ] as const;
+
+  const [tab, setTab] = useState<(typeof useCases)[number]['id']>('workflow');
+  const current = useCases.find((u) => u.id === tab) ?? useCases[0];
 
   return (
     <>
       <PageHero
-        dark
         eyebrow="AI Solutions"
-        title="AI systems that help teams move faster with more control."
+        title="AI systems that help teams move faster with control."
         description="We design practical AI layers that support content operations, creative review, and workflow automation without making your brand feel generic."
-        actions={
-          <AppLink href="/contact" className="rounded-full bg-on-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-primary">
-            Discuss a Build
-          </AppLink>
-        }
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'AI Solutions' }]}
+        actions={[{ label: 'Discuss an AI build', href: '/contact' }]}
       />
-      <section data-surface-tone="light" className={sectionLight}>
-        <div className="grid gap-8 lg:grid-cols-3">
-          {[
-            ['Workflow automation', 'Reduce repetitive work across briefing, approvals, and delivery.'],
-            ['Content systems', 'Generate on-brand content with guardrails and human review.'],
-            ['Insight layers', 'Turn operational data into decisions the team can act on quickly.'],
-          ].map(([title, description]) => (
-            <div key={title} className={cardDarkLarge}>
-              <h3 className="surface-title font-headline-lg text-2xl">{title}</h3>
-              <p className="surface-copy mt-4">{description}</p>
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container">
+          <div className="flex flex-wrap gap-2 border-b border-[#FAF9F6]/15 pb-6" role="tablist">
+            {useCases.map((u) => (
+              <button
+                key={u.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === u.id}
+                onClick={() => setTab(u.id)}
+                className={`min-h-[44px] rounded-[6px] border px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
+                  tab === u.id
+                    ? 'border-purple bg-purple text-white'
+                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft-soft'
+                }`}
+              >
+                {u.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="editorial-card mt-10 grid gap-10 p-8 sm:p-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-purple-soft">
+                <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+                {current.label}
+              </span>
+              <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#FAF9F6]">
+                {current.headline}
+              </h2>
+              <p className="editorial-body mt-4 text-[#C2C8D8]">{current.body}</p>
             </div>
-          ))}
+
+            <div className="border-t border-[#FAF9F6]/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="editorial-kicker text-[#C2C8D8]">Included Guardrails</p>
+              <ul className="mt-5 space-y-4">
+                {current.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-3 text-[16px] text-[#FAF9F6]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-purple-soft" strokeWidth={1.75} />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
+
+      <CtaBanner dark={false} />
     </>
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   CONTACT PAGE (Multi-step Form + Studio Map, zero dev placeholders)
+   ─────────────────────────────────────────────────────────────────────────── */
 function ContactPage() {
   useSeo(
     'Contact | Aurelis Digital',
-    'Contact Aurelis Digital for websites, design systems, and AI-enabled product work.',
+    'Start a project with Aurelis Digital. Share your scope, timeline, and goals.',
   );
-
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    company: '',
-    projectType: '',
-    message: '',
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const handleChange = (field: keyof typeof form) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((current) => ({ ...current, [field]: event.target.value }));
-  };
-
-  const validate = () => {
-    const nextErrors: Record<string, string> = {};
-
-    if (!form.name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!form.email.trim()) {
-      nextErrors.email = 'Please enter your email.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (!form.projectType.trim()) nextErrors.projectType = 'Please choose a project type.';
-    if (form.message.trim().length < 20) nextErrors.message = 'Please add a little more detail about the project.';
-
-    return nextErrors;
-  };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      setSubmitted(false);
-      return;
-    }
-
-    setSubmitted(true);
-    setForm({
-      name: '',
-      email: '',
-      company: '',
-      projectType: '',
-      message: '',
-    });
-  };
 
   return (
     <>
       <PageHero
         eyebrow="Contact"
         title="Tell us what you’re building."
-        description="Share the context, your timeline, and what a successful outcome looks like. We’ll respond with the next best step."
-        actions={
-          <AppLink href={`mailto:${brand.email}`} className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-            Email us directly
-          </AppLink>
+        description="Complete our three-step brief or reach out directly by email or phone. We respond with a focused plan and next steps."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+        actions={[{ label: 'Email us directly', href: `mailto:${brand.email}` }]}
+        aside={
+          <div className="editorial-card h-52 overflow-hidden bg-[#F3F2EE] p-3">
+            <LazyThreeLogo mode="pose" className="h-full w-full" />
+          </div>
         }
       />
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className={cardDarkLarge}>
-              <h2 className="surface-title font-headline-lg text-3xl">Contact details</h2>
-              <div className="surface-copy mt-8 space-y-6">
-                <div>
-                  <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-on-tertiary-container">Address</p>
-                  <p className="mt-2">{brand.address}</p>
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container grid gap-12 lg:grid-cols-12">
+          {/* Left Studio Details & Real Map */}
+          <div className="space-y-8 lg:col-span-5">
+            <div className="editorial-card p-8">
+              <p className="editorial-kicker text-purple-soft">Studio Contact</p>
+              <h2 className="mt-3 font-display text-2xl font-semibold text-[#FAF9F6]">
+                Direct channels
+              </h2>
+
+              <div className="mt-6 space-y-5 border-t border-[#FAF9F6]/15 pt-6 text-[16px]">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.5} />
+                  <p className="text-[#C2C8D8]">{brand.address}</p>
                 </div>
-                <div>
-                  <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-on-tertiary-container">Email</p>
-                  <AppLink href={`mailto:${brand.email}`} className="mt-2 inline-block text-on-tertiary-container transition-colors hover:text-on-primary">
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.5} />
+                  <AppLink
+                    href={`mailto:${brand.email}`}
+                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft-soft"
+                  >
                     {brand.email}
                   </AppLink>
                 </div>
-                <div>
-                  <p className="font-label-mono text-[10px] uppercase tracking-[0.28em] text-on-tertiary-container">Phone</p>
-                  <AppLink href={`tel:${brand.phone.replace(/\s/g, '')}`} className="mt-2 inline-block text-on-tertiary-container transition-colors hover:text-on-primary">
+                <div className="flex items-center gap-3">
+                  <Phone className="h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.5} />
+                  <AppLink
+                    href={`tel:${brand.phone.replace(/\s/g, '')}`}
+                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft-soft"
+                  >
                     {brand.phone}
                   </AppLink>
                 </div>
               </div>
-              <div className="mt-8 rounded-3xl border border-white/12 bg-white/8 p-6 text-left">
-                <p className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Google Maps placeholder</p>
-                <p className="surface-copy mt-4 text-sm">
-                  A polished map embed can sit here in production, anchored to the studio address above.
-                </p>
-              </div>
-              <div className="mt-8">
-                <p className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Social links</p>
-                <div className="mt-4 flex flex-wrap gap-3">
+
+              <div className="mt-8 border-t border-[#FAF9F6]/15 pt-6">
+                <p className="editorial-kicker text-[#C2C8D8]">Social &amp; Code</p>
+                <div className="mt-4 flex flex-wrap gap-2">
                   {socialItems.map((item) => (
                     <AppLink
                       key={item.href}
                       href={item.href}
-                      className="rounded-full border border-white/12 bg-white/8 px-4 py-2 text-sm text-on-primary transition-colors hover:border-white/20 hover:bg-white/12"
+                      className="rounded-[6px] border border-[#FAF9F6]/25 bg-[#0D0E1F] px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:border-purple-soft hover:text-purple-soft-soft"
                     >
                       {item.label}
                     </AppLink>
@@ -791,95 +1170,26 @@ function ContactPage() {
                 </div>
               </div>
             </div>
-          </div>
-          <div className="lg:col-span-7">
-            <form className={`${cardDarkLarge} text-left`} onSubmit={handleSubmit} noValidate>
-              {submitted ? (
-                <div className="mb-8 rounded-[28px] border border-white/12 bg-white/8 p-6 text-on-primary">
-                  <p className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Success</p>
-                  <p className="mt-3">
-                    Thanks. Your enquiry is ready for our team to review. If you need to reach us immediately, you can still email {brand.email}.
-                  </p>
-                </div>
-              ) : null}
-              <div className="grid gap-6 md:grid-cols-2">
-                <label className="grid gap-2">
-                  <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Name</span>
-                  <input
-                    className="rounded-2xl border border-white/12 bg-white/8 px-4 py-4 text-on-primary outline-none transition-colors focus:border-white/20 focus-visible:ring-2 focus-visible:ring-white/50"
-                    name="name"
-                    placeholder="Your Name"
-                    value={form.name}
-                    onChange={handleChange('name')}
-                    required
-                  />
-                  {errors.name ? <span className="text-sm text-error">{errors.name}</span> : null}
-                </label>
-                <label className="grid gap-2">
-                  <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Email</span>
-                  <input
-                    className="rounded-2xl border border-white/12 bg-white/8 px-4 py-4 text-on-primary outline-none transition-colors focus:border-white/20 focus-visible:ring-2 focus-visible:ring-white/50"
-                    name="email"
-                    type="email"
-                    placeholder="name@company.com"
-                    value={form.email}
-                    onChange={handleChange('email')}
-                    required
-                  />
-                  {errors.email ? <span className="text-sm text-error">{errors.email}</span> : null}
-                </label>
-              </div>
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                <label className="grid gap-2">
-                  <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Company</span>
-                  <input
-                    className="rounded-2xl border border-white/12 bg-white/8 px-4 py-4 text-on-primary outline-none transition-colors focus:border-white/20 focus-visible:ring-2 focus-visible:ring-white/50"
-                    name="company"
-                    placeholder="Acme Co."
-                    value={form.company}
-                    onChange={handleChange('company')}
-                  />
-                </label>
-                <label className="grid gap-2">
-                  <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Project type</span>
-                  <select
-                    className="rounded-2xl border border-white/12 bg-white/8 px-4 py-4 text-on-primary outline-none transition-colors focus:border-white/20 focus-visible:ring-2 focus-visible:ring-white/50"
-                    name="projectType"
-                    value={form.projectType}
-                    onChange={handleChange('projectType')}
-                    required
-                  >
-                    <option value="">Select a service</option>
-                    <option>Premium Website</option>
-                    <option>Web Application</option>
-                    <option>AI Agent</option>
-                    <option>Business Automation</option>
-                    <option>Landing Page</option>
-                  </select>
-                  {errors.projectType ? <span className="text-sm text-error">{errors.projectType}</span> : null}
-                </label>
-              </div>
-              <label className="mt-6 grid gap-2">
-                <span className="font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-tertiary-container">Project details</span>
-                <textarea
-                  className="min-h-48 rounded-3xl border border-white/12 bg-white/8 px-4 py-4 text-on-primary outline-none transition-colors focus:border-white/20 focus-visible:ring-2 focus-visible:ring-white/50"
-                  name="message"
-                  placeholder="Tell us what you’re building, your timeline, and what success looks like."
-                  value={form.message}
-                  onChange={handleChange('message')}
-                  required
+
+            {/* Real Embedded Location Map (Bibwewadi, Pune) */}
+            <div className="editorial-card p-3">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#0D0E1F]">
+                <iframe
+                  title="Aurelis Digital Studio Location, Bibwewadi, Pune"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=73.8540%2C18.4680%2C73.8740%2C18.4820&layer=mapnik"
+                  loading="lazy"
+                  className="h-full w-full border-0"
                 />
-                {errors.message ? <span className="text-sm text-error">{errors.message}</span> : null}
-              </label>
-              <div className="mt-6 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-                <p className="max-w-2xl text-sm text-on-primary/70">
-                  {submitted ? 'The form passed validation and a success state is now showing.' : 'This form validates locally and shows a success state when the details are complete.'}
-                </p>
-                <button className="rounded-full bg-white px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-primary" type="submit">
-                  Send enquiry
-                </button>
               </div>
-            </form>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C2C8D8]">
+                Bibwewadi · Pune, Maharashtra
+              </p>
+            </div>
+          </div>
+
+          {/* Multi-Step Form */}
+          <div className="lg:col-span-7">
+            <MultiStepEnquiryForm />
           </div>
         </div>
       </section>
@@ -887,122 +1197,72 @@ function ContactPage() {
   );
 }
 
-function LegalPage({
-  title,
-  description,
-  sections,
-}: {
-  title: string;
-  description: string;
-  sections: { heading: string; body: string[] }[];
-}) {
-  return (
-    <>
-      <PageHero eyebrow="Legal" title={title} description={description} />
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="mx-auto max-w-3xl space-y-16">
-          {sections.map((section) => (
-            <article key={section.heading} className={cardLightLarge}>
-              <h2 className="font-headline-lg text-3xl text-white">{section.heading}</h2>
-              <div className="mt-8 space-y-6">
-                {section.body.map((paragraph) => (
-                  <p key={paragraph} className="font-body-md text-[#c7cedd] leading-relaxed">{paragraph}</p>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
+/* ───────────────────────────────────────────────────────────────────────────
+   LEGAL PAGES (Clean numbering, real bullet lists, DPDP-aware, A4 printable)
+   ─────────────────────────────────────────────────────────────────────────── */
 function PrivacyPolicyPage() {
   useSeo('Privacy Policy | Aurelis Digital', 'Privacy policy for Aurelis Digital.');
   return (
     <LegalPage
       title="Privacy Policy"
-      description="Aurelis Digital respects your privacy and is committed to protecting your personal information. This Privacy Policy explains what information we collect, how we use it, and the choices you have regarding your data."
+      effectiveDate="August 4, 2026"
+      description="Aurelis Digital respects your privacy and is committed to protecting your personal information. This Privacy Policy explains what information we collect, how we use it, and your rights."
       sections={[
         {
-          heading: 'Effective Date',
-          body: [
-            'This Privacy Policy is effective as of August 4, 2026.',
-          ],
-        },
-        {
           heading: 'Introduction',
-          body: [
-            'At Aurelis Digital ("Aurelis", "we", "our", or "us"), we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains what information we collect, how we use it, and the choices you have regarding your data when you visit our website or engage with our services.',
+          paragraphs: [
+            'Welcome to Aurelis Digital ("we," "our," or "us"). We are committed to safeguarding the privacy of visitors to our website and individuals who submit enquiries to our studio.',
             'By accessing or using our website, you agree to the practices described in this Privacy Policy.',
           ],
         },
         {
           heading: 'Information We Collect',
-          body: [
-            'We may collect the following information:',
-            'Personal Information: Full name, email address, phone number, company or organization, project requirements, communication preferences, and information submitted through contact forms or email.',
-            'Technical Information: We may automatically collect IP address, browser type, device information, operating system, pages visited, referring website, session information, and cookies and analytics data.',
+          paragraphs: [
+            'We collect only the information reasonably necessary to respond to enquiries and keep our website reliable:',
+          ],
+          bullets: [
+            'Information you provide directly through forms or email: name, work email address, company name, project scope, and message details.',
+            'Technical and usage data collected automatically by standard web servers: browser type, device characteristics, IP address, and pages visited.',
           ],
         },
         {
           heading: 'How We Use Information',
-          body: [
-            'We use collected information to: respond to enquiries, deliver our services, prepare project proposals, improve website performance, communicate with clients, maintain security, prevent fraud, and comply with legal obligations.',
+          paragraphs: ['We use collected information strictly to:'],
+          bullets: [
+            'Respond to project enquiries, prepare proposals, and deliver contracted services.',
+            'Operate, maintain, and improve website reliability, security, and performance.',
+            'Comply with applicable legal and regulatory obligations.',
           ],
         },
         {
-          heading: 'Cookies and Tracking Technologies',
-          body: [
-            'We use cookies and similar technologies to improve user experience, analyze website performance, and remember user preferences. Users may disable cookies through their browser settings.',
+          heading: 'Cookies & Essential Storage',
+          paragraphs: [
+            'We limit browser storage to essential functionality and basic operational metrics. You can control or disable cookies through your browser settings at any time.',
           ],
         },
         {
-          heading: 'Third-Party Services',
-          body: [
-            'We may use trusted third-party providers for website hosting, analytics, email communication, cloud infrastructure, payment processing, and CRM platforms. These providers only receive information necessary to perform their services.',
+          heading: 'Data Sharing & Third-Party Links',
+          paragraphs: [
+            'We do not sell, rent, or trade your personal information. Trusted infrastructure providers (such as hosting or email delivery tools) process data solely on our behalf under confidentiality obligations.',
+            'Our website links to external websites (such as client launches and social profiles) whose privacy practices we do not control.',
           ],
         },
         {
-          heading: 'Data Sharing',
-          body: [
-            'We never sell your personal information. Information may only be shared with trusted service providers, to comply with legal obligations, to protect our legal rights, or during mergers or acquisitions.',
-          ],
-        },
-        {
-          heading: 'Data Security',
-          body: [
-            'We implement reasonable technical and organizational safeguards to protect your personal information. However, no internet transmission or storage system is completely secure.',
-          ],
-        },
-        {
-          heading: 'Data Retention',
-          body: [
-            'We retain information only as long as necessary to provide services, meet legal obligations, resolve disputes, and enforce agreements. Information is securely deleted when no longer required.',
+          heading: 'Data Security & Retention',
+          paragraphs: [
+            'We implement reasonable administrative and technical safeguards to protect personal data against unauthorized access or disclosure. Enquiry records are retained only as long as necessary to fulfill business communication or legal requirements.',
           ],
         },
         {
           heading: 'Your Rights',
-          body: [
-            'Depending on applicable laws, you may have the right to: access your data, correct inaccurate information, request deletion, restrict processing, object to processing, withdraw consent, and request data portability.',
+          paragraphs: [
+            'Depending on your jurisdiction (including India’s Digital Personal Data Protection Act, 2023), you may request access to, correction of, or erasure of your personal information, or withdraw consent for communications.',
           ],
         },
         {
-          heading: 'Children\'s Privacy',
-          body: [
-            'Our services are intended for businesses and individuals over 18 years of age. We do not knowingly collect information from children.',
-          ],
-        },
-        {
-          heading: 'Changes to This Policy',
-          body: [
-            'We may update this Privacy Policy periodically. The latest version will always be available on this page with the updated effective date.',
-          ],
-        },
-        {
-          heading: 'Contact Us',
-          body: [
-            `For privacy-related questions or concerns, please contact us at ${brand.email}.`,
+          heading: 'Contact & Grievance Officer',
+          paragraphs: [
+            `To exercise your privacy rights or ask questions about this policy, contact us at ${brand.email} or write to ${brand.address}.`,
           ],
         },
       ]}
@@ -1011,129 +1271,67 @@ function PrivacyPolicyPage() {
 }
 
 function TermsPage() {
-  useSeo('Terms & Conditions | Aurelis Digital', 'Terms and conditions for using the Aurelis Digital website and services.');
+  useSeo('Terms & Conditions | Aurelis Digital', 'Terms and conditions for using Aurelis Digital.');
   return (
     <LegalPage
       title="Terms & Conditions"
-      description="Welcome to Aurelis Digital. These Terms & Conditions govern your access to and use of our website, products, and services. By accessing our website or engaging our services, you agree to these Terms."
+      effectiveDate="August 4, 2026"
+      description="These Terms & Conditions govern your access to and use of the Aurelis Digital website and services."
       sections={[
         {
-          heading: 'Effective Date',
-          body: [
-            'These Terms & Conditions are effective as of August 4, 2026.',
+          heading: 'Acceptance of Terms',
+          paragraphs: [
+            'By accessing or using this website, you agree to be bound by these Terms & Conditions and all applicable laws. If you do not agree with any provision, please discontinue use of the site.',
           ],
         },
         {
-          heading: '1. Acceptance of Terms',
-          body: [
-            'By using the Aurelis Digital website or purchasing our services, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree, please discontinue use of our website and services.',
+          heading: 'Services',
+          paragraphs: [
+            'Aurelis Digital provides web design, software engineering, design systems, AI workflow consulting, and digital strategy services. Project scope, timelines, deliverables, and fees are governed by separate written proposals or master service agreements.',
           ],
         },
         {
-          heading: '2. Services',
-          body: [
-            'Aurelis Digital provides professional digital services, which may include: AI Consulting & Implementation, Brand Strategy & Identity, UI/UX Design, Website Design & Development, Web Applications, Automation Solutions, Digital Product Development, Creative Design Services, and Technical Consulting.',
-            'The scope of each engagement is defined separately through proposals, quotations, statements of work, or written agreements.',
+          heading: 'Client Obligations',
+          paragraphs: ['When engaging Aurelis Digital, clients agree to:'],
+          bullets: [
+            'Provide accurate project briefs, assets, and timely feedback at agreed milestones.',
+            'Ensure all content, trademarks, and media supplied to Aurelis Digital are properly licensed.',
+            'Make milestone payments according to the agreed schedule.',
           ],
         },
         {
-          heading: '3. Project Engagement',
-          body: [
-            'Projects begin only after: Proposal approval, Required deposit or payment (where applicable), and Receipt of necessary project information from the client.',
-            'Delays in providing required assets, approvals, or feedback may affect project timelines.',
+          heading: 'Payments & Revisions',
+          paragraphs: [
+            'Commercial engagements follow the milestone schedule defined in the applicable project proposal:',
+          ],
+          bullets: [
+            'Deposits or milestone invoices are payable prior to the corresponding sprint or launch phase.',
+            'Scope revisions within the agreed milestone are included as specified; out-of-scope additions are quoted separately before work begins.',
           ],
         },
         {
-          heading: '4. Client Responsibilities',
-          body: [
-            'Clients agree to: Provide accurate information, Supply required content and assets, Review deliverables promptly, Provide approvals within agreed timelines, and Maintain communication throughout the project.',
-            'Failure to do so may result in project delays.',
+          heading: 'Intellectual Property',
+          paragraphs: [
+            'All website copy, branding, and custom source code on aurelis-digital.com belong to Aurelis Digital. Upon full settlement of contracted project fees, ownership of bespoke client deliverables transfers as specified in the governing agreement.',
           ],
         },
         {
-          heading: '5. Payments',
-          body: [
-            'Unless otherwise agreed: Payments must be made according to the agreed proposal or invoice, Late payments may delay work or project delivery, and Taxes, transaction fees, or applicable governmental charges remain the client\'s responsibility unless stated otherwise.',
+          heading: 'Confidentiality',
+          paragraphs: [
+            'Both parties agree to keep proprietary business plans, technical credentials, and unreleased project materials confidential.',
           ],
         },
         {
-          heading: '6. Intellectual Property',
-          body: [
-            'Unless otherwise specified in writing: Aurelis Digital retains ownership of all concepts, source files, methodologies, templates, and proprietary tools developed internally.',
-            'Final approved deliverables become the client\'s property only after full payment has been received. Aurelis Digital may showcase completed work in its portfolio, marketing materials, and case studies unless otherwise agreed in writing.',
+          heading: 'Limitation of Liability',
+          paragraphs: [
+            'To the maximum extent permitted by law, Aurelis Digital is not liable for indirect, incidental, or consequential damages arising from use of this website or third-party integrations beyond our control.',
           ],
         },
         {
-          heading: '7. Confidentiality',
-          body: [
-            'Both parties agree to keep confidential information private and not disclose proprietary information received during the course of a project unless required by law.',
-          ],
-        },
-        {
-          heading: '8. Revisions',
-          body: [
-            'Projects include the number of revisions specified in the project proposal. Additional revisions beyond the agreed scope may incur additional charges.',
-          ],
-        },
-        {
-          heading: '9. Third-Party Services',
-          body: [
-            'Projects may integrate third-party platforms, APIs, hosting providers, payment gateways, AI services, or software. Aurelis Digital is not responsible for: Third-party outages, API pricing changes, Platform policy changes, Service discontinuation, and Security issues originating from third-party providers.',
-          ],
-        },
-        {
-          heading: '10. Website Availability',
-          body: [
-            'We strive to maintain uninterrupted access to our website; however, we do not guarantee that the website will always be available or free from interruptions, errors, or technical issues.',
-          ],
-        },
-        {
-          heading: '11. Limitation of Liability',
-          body: [
-            'To the maximum extent permitted by law, Aurelis Digital shall not be liable for: Indirect damages, Consequential losses, Loss of profits, Loss of business opportunities, Data loss, or Business interruption.',
-            'Our total liability shall not exceed the amount paid by the client for the specific service giving rise to the claim.',
-          ],
-        },
-        {
-          heading: '12. Warranties',
-          body: [
-            'Services are provided on an "as is" and "as available" basis. While we strive to deliver high-quality solutions, we do not guarantee: Continuous website uptime, Third-party platform availability, Search engine rankings, Future business results, or Compatibility with future software updates outside the agreed project scope.',
-          ],
-        },
-        {
-          heading: '13. Termination',
-          body: [
-            'Either party may terminate a project in accordance with the agreed contract. Upon termination: Completed work remains billable, Outstanding invoices become immediately due, and Deliverables may be withheld until outstanding payments are received.',
-          ],
-        },
-        {
-          heading: '14. Acceptable Use',
-          body: [
-            'You agree not to: Use our website for unlawful purposes, Attempt unauthorized access to our systems, Introduce malicious software, Interfere with website functionality, or Copy or reproduce website content without permission.',
-          ],
-        },
-        {
-          heading: '15. Privacy',
-          body: [
-            'Your use of our services is also governed by our Privacy Policy, which explains how we collect, use, and protect your information.',
-          ],
-        },
-        {
-          heading: '16. Changes to These Terms',
-          body: [
-            'Aurelis Digital reserves the right to update these Terms & Conditions at any time. Changes become effective immediately upon publication on this website. Continued use of the website constitutes acceptance of the updated Terms.',
-          ],
-        },
-        {
-          heading: '17. Governing Law',
-          body: [
-            'These Terms & Conditions shall be governed by and interpreted in accordance with the laws of India, without regard to conflict of law principles. Any disputes shall be subject to the exclusive jurisdiction of the competent courts in Pune, Maharashtra, India.',
-          ],
-        },
-        {
-          heading: '18. Contact',
-          body: [
-            `For questions regarding these Terms & Conditions, please contact us at ${brand.email}.`,
+          heading: 'Governing Law & Contact',
+          paragraphs: [
+            'These Terms are governed by the laws of India, with courts in Pune, Maharashtra having jurisdiction.',
+            `For questions regarding these Terms, contact ${brand.email}.`,
           ],
         },
       ]}
@@ -1142,62 +1340,36 @@ function TermsPage() {
 }
 
 function CookiesPolicyPage() {
-  useSeo('Cookies Policy | Aurelis Digital', 'Cookies policy for Aurelis Digital.');
+  useSeo('Cookies Policy | Aurelis Digital', 'Cookie usage policy for Aurelis Digital.');
   return (
     <LegalPage
       title="Cookies Policy"
-      description="At Aurelis Digital, we use cookies and similar technologies to improve your browsing experience, understand website performance, and ensure our website functions properly."
+      effectiveDate="August 4, 2026"
+      description="This Cookies Policy explains how Aurelis Digital uses cookies and similar browser technologies."
       sections={[
         {
-          heading: 'Effective Date',
-          body: [
-            'This Cookie Policy is effective as of August 4, 2026.',
-          ],
-        },
-        {
-          heading: 'What Are Cookies?',
-          body: [
-            'Cookies are small text files stored on your device that help websites remember your preferences and improve functionality.',
+          heading: 'What Are Cookies',
+          paragraphs: [
+            'Cookies are small text files placed on your browser by websites you visit to support core navigation, preferences, and security.',
           ],
         },
         {
           heading: 'How We Use Cookies',
-          body: [
-            'We use cookies to: Keep the website secure and functional, Remember your preferences, Analyze website traffic and performance, and Improve user experience.',
+          paragraphs: ['We restrict browser storage to functional and performance essentials:'],
+          bullets: [
+            'Essential navigation and state preservation during your session.',
+            'Operational security and abuse prevention.',
           ],
         },
         {
-          heading: 'Types of Cookies',
-          body: [
-            'Essential Cookies: Necessary for website functionality, security, and navigation.',
-            'Analytical Cookies: Help us understand how visitors interact with the website and improve performance.',
-            'Preference Cookies: Remember your settings and choices to enhance your experience.',
-          ],
-        },
-        {
-          heading: 'Third-Party Services',
-          body: [
-            'We may use trusted third-party services such as analytics, hosting, and content delivery providers. These services may set their own cookies in accordance with their respective privacy policies.',
-          ],
-        },
-        {
-          heading: 'Managing Cookies',
-          body: [
-            'Most browsers allow you to view, block, or delete cookies. Please note that disabling cookies may affect certain features of the website.',
-            'You can manage cookies through your browser settings. For more information on how to do this, please visit your browser\'s help section.',
-          ],
-        },
-        {
-          heading: 'Changes to This Policy',
-          body: [
-            'We may update this Cookie Policy from time to time. Any changes will be posted on this page with an updated Effective Date. Your continued use of the website constitutes acceptance of the updated policy.',
+          heading: 'Managing Preferences',
+          paragraphs: [
+            'You can clear or block cookies at any time through your browser privacy settings. Disabling essential storage may affect embedded third-party content.',
           ],
         },
         {
           heading: 'Contact',
-          body: [
-            `For any questions regarding this Cookie Policy, please contact us at ${brand.email}.`,
-          ],
+          paragraphs: [`Questions about this policy can be sent to ${brand.email}.`],
         },
       ]}
     />
@@ -1209,78 +1381,97 @@ function DisclaimerPage() {
   return (
     <LegalPage
       title="Disclaimer"
-      description="The information provided on the Aurelis Digital website is for general informational purposes only. While we strive to keep our content accurate and up to date, we make no warranties regarding its completeness, accuracy, or reliability."
+      effectiveDate="August 4, 2026"
+      description="General informational disclaimer governing content published on the Aurelis Digital website."
       sections={[
         {
-          heading: 'Effective Date',
-          body: [
-            'This Disclaimer is effective as of August 4, 2026.',
-          ],
-        },
-        {
           heading: 'General Information',
-          body: [
-            'The information provided on the Aurelis Digital website is for general informational purposes only. While we strive to keep our content accurate and up to date, we make no warranties regarding its completeness, accuracy, or reliability.',
+          paragraphs: [
+            'All materials published on this website are provided for general informational purposes. While we aim to keep studio capabilities and case studies accurate, no express or implied warranties are made regarding completeness.',
           ],
         },
         {
-          heading: 'Not Professional Advice',
-          body: [
-            'Services, recommendations, and insights shared on this website should not be considered legal, financial, or professional advice. Any decisions made based on this information are at your own discretion.',
+          heading: 'Not Professional Legal or Financial Advice',
+          paragraphs: [
+            'Insights, articles, and service descriptions on this site do not constitute legal, tax, or financial advice. Consult qualified counsel for regulatory compliance specific to your organization.',
           ],
         },
         {
-          heading: 'Third-Party Content',
-          body: [
-            'Aurelis Digital is not responsible for the content or practices of third-party websites linked from our website.',
-          ],
-        },
-        {
-          heading: 'Changes to This Disclaimer',
-          body: [
-            'We reserve the right to update this Disclaimer at any time without prior notice. Your continued use of the website constitutes acceptance of any updates.',
+          heading: 'Third-Party Links',
+          paragraphs: [
+            'External links to client sites or partner services are provided for reference; Aurelis Digital is not responsible for external availability or third-party policies.',
           ],
         },
         {
           heading: 'Contact',
-          body: [
-            `For questions regarding this Disclaimer, please contact us at ${brand.email}.`,
-          ],
+          paragraphs: [`Questions regarding this disclaimer may be directed to ${brand.email}.`],
         },
       ]}
     />
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   CUSTOM 404 PAGE (High-contrast light editorial, distinct links)
+   ─────────────────────────────────────────────────────────────────────────── */
 function NotFoundPage() {
-  useSeo('Page Not Found | Aurelis Digital', 'The requested page could not be found on Aurelis Digital.');
+  useSeo(
+    'Page Not Found | Aurelis Digital',
+    'The requested page could not be found on Aurelis Digital.',
+  );
+
+  const destinations = [
+    {
+      label: 'Home',
+      href: '/',
+      desc: 'Return to the studio overview, selected work, and core capabilities.',
+    },
+    {
+      label: 'Services',
+      href: '/services',
+      desc: 'Explore websites, web applications, AI agents, and automation.',
+    },
+    {
+      label: 'Work Archive',
+      href: '/work',
+      desc: 'Read our published case studies and inspect live client builds.',
+    },
+    {
+      label: 'Contact',
+      href: '/contact',
+      desc: 'Start a three-step project brief or reach our team directly.',
+    },
+  ];
+
   return (
     <>
       <PageHero
-        eyebrow="404"
+        eyebrow="404 · Not Found"
         title="We couldn’t find that page."
-        description="The link may be outdated or the page may have moved. Use the navigation below to get back to the studio."
-        actions={
-          <>
-            <AppLink href="/" className="rounded-full bg-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-on-primary">
-              Go Home
-            </AppLink>
-            <AppLink href="/contact" className="rounded-full border border-outline-variant/80 px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em] text-primary">
-              Contact Us
-            </AppLink>
-          </>
-        }
+        description="The link may be outdated or the route may have moved. Choose a destination below to continue exploring Aurelis Digital."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: '404' }]}
+        actions={[
+          { label: 'Go to Home', href: '/' },
+          { label: 'Start a project', href: '/contact', variant: 'secondary' },
+        ]}
       />
-      <section data-surface-tone="dark" className={sectionDark}>
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-          {[
-            ['Home', '/'],
-            ['Services', '/services'],
-            ['Contact', '/contact'],
-          ].map(([label, href]) => (
-            <AppLink key={href} href={href} className={`${cardLightLarge} block`}>
-              <p className="font-label-mono text-[11px] uppercase tracking-[0.28em] text-secondary">{label}</p>
-              <p className="surface-copy mt-4 font-body-md">Return to a live part of the site.</p>
+
+      <section data-theme="dark" className="flex-1 bg-[#0D0E1F] py-16 text-[#FAF9F6] sm:py-24">
+        <div className="editorial-container grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {destinations.map((dest) => (
+            <AppLink
+              key={dest.href}
+              href={dest.href}
+              className="editorial-card editorial-card-interactive group flex flex-col justify-between p-6"
+            >
+              <div>
+                <span className="editorial-kicker text-purple-soft">{dest.label}</span>
+                <p className="editorial-body mt-3 text-[#C2C8D8]">{dest.desc}</p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6] group-hover:text-purple-soft-soft">
+                Visit {dest.label}
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </span>
             </AppLink>
           ))}
         </div>
@@ -1289,6 +1480,9 @@ function NotFoundPage() {
   );
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   ROUTER & SHELL
+   ─────────────────────────────────────────────────────────────────────────── */
 function RouteSwitch() {
   const { pathname } = useNavigation();
   const path = pathname.replace(/\/+$/, '') || '/';
@@ -1296,17 +1490,9 @@ function RouteSwitch() {
   const workSlug = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const workCaseStudy = workSlug ? caseStudies.find((item) => item.slug === workSlug) : undefined;
 
-  if (service) {
-    return <ServiceDetailPage service={service} />;
-  }
-
-  if (workSlug && !workCaseStudy) {
-    return <ProjectNotFoundPage />;
-  }
-
-  if (workCaseStudy) {
-    return <CaseStudyPage caseStudy={workCaseStudy} />;
-  }
+  if (service) return <ServiceDetailPage service={service} />;
+  if (workSlug && !workCaseStudy) return <ProjectNotFoundPage />;
+  if (workCaseStudy) return <CaseStudyPage caseStudy={workCaseStudy} />;
 
   switch (path) {
     case '/':
@@ -1317,6 +1503,12 @@ function RouteSwitch() {
       return <ServicesPage />;
     case '/work':
       return <WorkPage />;
+    case '/process':
+      return <ProcessPage />;
+    case '/pricing':
+      return <PricingPage />;
+    case '/faq':
+      return <FAQPage />;
     case '/ai-solutions':
       return <AISolutionsPage />;
     case '/contact':
@@ -1335,31 +1527,11 @@ function RouteSwitch() {
   }
 }
 
-function RoutedApp() {
+function RoutedContent() {
   const { pathname } = useNavigation();
-
   return (
-    <div className="relative min-h-screen">
-      <GrainOverlay />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-24 lg:hidden"
-        style={{ background: 'linear-gradient(to bottom, rgba(90,100,130,0.10), rgba(90,100,130,0.03) 55%, transparent)' }}
-      />
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-40 hidden h-28 bg-gradient-to-b from-white/70 to-transparent lg:block" aria-hidden="true" />
-      <div className="relative z-10">
-        <AnimatePresence mode="sync" initial={false}>
-          <motion.main
-            key={pathname}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -2 }}
-            transition={{ duration: 0.14, ease: [0.25, 1, 0.5, 1] }}
-          >
-            <RouteSwitch />
-          </motion.main>
-        </AnimatePresence>
-      </div>
+    <div key={pathname} className="aurelis-page-enter">
+      <RouteSwitch />
     </div>
   );
 }
@@ -1367,9 +1539,15 @@ function RoutedApp() {
 export function AppPages() {
   return (
     <NavigationProvider>
+      <Intro3DOverlay />
+      <CustomCursor />
+      <ScrollProgress />
       <Navbar />
-      <RoutedApp />
+      <main className="flex flex-col">
+        <RoutedContent />
+      </main>
       <Footer />
+      <BackToTop />
     </NavigationProvider>
   );
 }

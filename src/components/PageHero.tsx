@@ -1,76 +1,102 @@
-import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { sectionPaddingX } from '../lib/rhythm';
+import { isValidElement, type ReactNode } from 'react';
+import { AppLink } from './AppLink';
+import { Breadcrumbs } from './EditorialUI';
 
-type PageHeroProps = {
+type HeroAction = { label: string; href: string; variant?: 'primary' | 'secondary' };
+
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  actions,
+  meta,
+  aside,
+  breadcrumbs,
+  dark = false,
+}: {
   eyebrow: string;
   title: string;
   description: string;
-  actions?: ReactNode;
+  actions?: HeroAction[] | ReactNode;
+  meta?: ReactNode;
   aside?: ReactNode;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
   dark?: boolean;
-};
-
-export function PageHero({ eyebrow, title, description, actions, aside, dark = false }: PageHeroProps) {
-  const reduceMotion = useReducedMotion();
-  const eyebrowClass = dark ? 'text-on-tertiary-container' : 'text-secondary';
-  const sectionClass = dark ? 'section-dark' : 'section-light';
+}) {
+  const renderActions = () => {
+    if (!actions) return null;
+    if (Array.isArray(actions)) {
+      return actions.map((action) => (
+        <AppLink
+          key={action.href + action.label}
+          href={action.href}
+          className={
+            action.variant === 'secondary'
+              ? dark
+                ? 'btn-secondary-inverse'
+                : 'btn-secondary'
+              : 'btn-primary'
+          }
+        >
+          {action.label}
+        </AppLink>
+      ));
+    }
+    if (isValidElement(actions)) {
+      return actions;
+    }
+    return null;
+  };
 
   return (
     <section
-      data-surface-tone={dark ? 'dark' : 'light'}
-      className={`${sectionClass} rhythm-divider ${sectionPaddingX} pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28`}
+      className={`border-b pt-28 pb-16 sm:pt-32 sm:pb-20 ${
+        dark
+          ? 'border-[#FAF9F6]/15 bg-[#040C24] text-[#FAF9F6]'
+          : 'border-[#040C24]/12 bg-[#FAF9F6] text-[#040C24]'
+      }`}
     >
-      <div className="absolute inset-0 pointer-events-none opacity-60">
-        <motion.div
-          className={`absolute -left-28 top-20 h-80 w-80 rounded-full blur-[48px] lg:blur-[110px] ${dark ? 'bg-secondary/12' : 'bg-secondary/10'}`}
-          animate={reduceMotion ? undefined : { x: [0, 18, 0], y: [0, -10, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className={`absolute right-0 top-32 h-96 w-96 rounded-full blur-[52px] lg:blur-[120px] ${dark ? 'bg-white/8' : 'bg-tertiary-fixed/28'}`}
-          animate={reduceMotion ? undefined : { x: [0, -18, 0], y: [0, 14, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </div>
-      <div className="relative z-10 grid grid-cols-12 items-end gap-gutter">
-        <motion.div
-          className="col-span-12 max-w-5xl lg:col-span-8"
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className={`font-label-mono text-label-mono uppercase tracking-[0.35em] ${eyebrowClass}`}>
-            {eyebrow}
-          </span>
-          <motion.h1
-            className="surface-title mt-6 font-display-hero text-[clamp(2.25rem,10vw,3.5rem)] sm:text-[clamp(3.5rem,8vw,7.25rem)] leading-[1.02] sm:leading-[0.95] tracking-[-0.03em] sm:tracking-[-0.05em]"
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+      <div className="editorial-container">
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} inverse={dark} />}
+
+        <div className={`grid gap-12 ${aside ? 'lg:grid-cols-12 lg:items-end' : ''}`}>
+          <div className={aside ? 'lg:col-span-7' : 'max-w-4xl'}>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-purple/30 bg-purple-light px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-purple">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple" />
+              {eyebrow}
+            </div>
+
+            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+              {title}
+            </h1>
+
+            <p
+              className={`editorial-body mt-5 ${
+                dark ? 'text-[#B8C0D4]' : 'text-[#4A5162]'
+              }`}
+            >
+              {description}
+            </p>
+
+            {actions && (
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                {renderActions()}
+              </div>
+            )}
+          </div>
+
+          {aside && <div className="lg:col-span-5">{aside}</div>}
+        </div>
+
+        {meta && (
+          <div
+            className={`mt-10 border-t pt-6 ${
+              dark ? 'border-[#FAF9F6]/15' : 'border-[#040C24]/12'
+            }`}
           >
-            {title}
-          </motion.h1>
-          <motion.p
-            className="surface-copy mt-8 max-w-3xl font-body-lg text-body-lg"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {description}
-          </motion.p>
-          {actions ? <motion.div className="mt-10 flex flex-wrap gap-4" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.14 }}>{actions}</motion.div> : null}
-        </motion.div>
-        {aside ? (
-          <motion.div
-            className="col-span-12 lg:col-span-4"
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {aside}
-          </motion.div>
-        ) : null}
+            {meta}
+          </div>
+        )}
       </div>
     </section>
   );

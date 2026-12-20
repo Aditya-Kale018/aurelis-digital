@@ -1,81 +1,94 @@
-import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { AppLink } from './AppLink';
-import { sectionPaddingX } from '../lib/rhythm';
+import { LazyThreeLogo } from './LazyThreeLogo';
+import { EditorialMarquee } from './MotionEffects';
+
+const studioPillars = [
+  { label: '01 / Strategy', value: 'Positioning & IA' },
+  { label: '02 / Design', value: 'Editorial Systems' },
+  { label: '03 / Engineering', value: 'Production React' },
+  { label: '04 / AI', value: 'Human-Guided Agents' },
+];
+
+const marqueeItems = [
+  'Websites & Platforms',
+  'Design Systems',
+  'Product Engineering',
+  'Human-Guided AI',
+  'Editorial Motion',
+];
 
 export function Hero() {
-  const [videoReady, setVideoReady] = useState(false);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setVideoReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   return (
-    <section
-      data-surface-tone="light"
-      className={`section-light relative flex min-h-screen items-center overflow-hidden ${sectionPaddingX} pt-28`}
-    >
-      <div aria-hidden="true" className="absolute inset-0 z-[-4] bg-[linear-gradient(180deg,#fcfbff_0%,#f5f0ff_48%,#ece4ff_100%)]" />
+    <>
+      <section
+        id="top"
+        className="border-b border-[#040C24]/12 bg-[#FAF9F6] pt-28 pb-16 text-[#040C24] sm:pt-32 sm:pb-20"
+      >
+        <div className="editorial-container">
+          {/* Top edition line */}
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#040C24]/12 pb-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-purple/30 bg-purple-light px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-purple">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple" />
+              Aurelis Digital · Studio
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4A5162]">
+              Websites · Design Systems · AI Workflows
+            </span>
+          </div>
 
-      <video
-        aria-hidden="true"
-        autoPlay
-        className={`absolute left-0 right-0 top-0 z-[-3] w-full object-cover transition-opacity duration-[1800ms] ease-out ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-        loop
-        muted
-        playsInline
-        preload="auto"
-        src="/video.mp4"
-        style={{
-          top: 0,
-          bottom: '1.5cm',
-          objectPosition: '50% 56%',
-          filter: 'saturate(0.9) contrast(0.94) brightness(1.06)',
-          transform: 'scale(1.06)',
-          transformOrigin: 'top center',
-        }}
-      />
+          {/* Asymmetric editorial grid with Interactive 3D Extruded Logo */}
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            {/* Headline & Actions */}
+            <div className="lg:col-span-6">
+              <h1 className="font-display text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-[#040C24] sm:text-[3.4rem] lg:text-[4rem]">
+                Digital products engineered for{' '}
+                <span className="text-purple">unmistakable clarity.</span>
+              </h1>
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-[-2] bg-[linear-gradient(180deg,rgba(252,251,255,0.9)_0%,rgba(252,251,255,0.72)_38%,rgba(236,228,255,0.55)_100%)] lg:hidden"
-      />
-
-      <div className="relative z-10 grid w-full grid-cols-12 items-center gap-gutter">
-        <div className="relative col-span-12 lg:col-span-7">
-          <div
-            aria-hidden="true"
-            className="absolute -left-10 top-1/2 h-[72vh] w-[78vw] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.72),rgba(255,255,255,0.42)_28%,rgba(255,255,255,0.16)_56%,transparent_74%)] blur-[36px] opacity-85 lg:blur-[72px]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-[-4%] top-1/2 h-[58vh] w-[56vw] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.42),rgba(255,255,255,0.14)_42%,transparent_76%)] blur-[14px] opacity-70 lg:blur-[28px]"
-          />
-          <div className="relative z-10">
-            <h1 className="surface-title max-w-4xl font-display-hero text-[clamp(2.5rem,11vw,3.75rem)] sm:text-[clamp(3.75rem,8vw,8rem)] leading-[0.98] sm:leading-[0.94] tracking-[-0.03em] sm:tracking-[-0.05em]">
-              We don't build websites. We design <span className="italic text-secondary">digital companies.</span>
-            </h1>
-            <p className="surface-copy mt-8 max-w-2xl font-body-lg text-body-lg">
-              Aurelis Digital builds premium brand and product experiences for companies that want sharper positioning, stronger conversion, and a more modern perception.
-            </p>
-            <div className="mt-12 flex flex-wrap items-center gap-4">
-              <AppLink href="/contact" className="button-primary px-8 py-4 font-label-mono text-[11px] uppercase tracking-[0.24em]">
-                Book Discovery Call
-              </AppLink>
-            </div>
-            <div className="mt-12 flex items-center gap-6">
-              <div className="h-px w-24 bg-primary/20" />
-              <p className="surface-copy font-label-mono text-label-mono uppercase tracking-[0.28em]">
-                Architectural precision in digital form
+              <p className="editorial-body mt-6 text-[#4A5162]">
+                We partner with founders and product teams to design custom websites, cohesive UI systems, and practical AI workflows built for lasting trust.
               </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <AppLink href="/contact" className="btn-primary">
+                  Start a project
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </AppLink>
+                <AppLink href="/work" className="btn-secondary">
+                  Explore selected work
+                </AppLink>
+              </div>
+            </div>
+
+            {/* Interactive 3D Cel-Shaded Aurelis Logo Stage (Intentional 18px curved frame) */}
+            <div className="lg:col-span-6">
+              <div className="editorial-panel-curved border border-[#040C24]/15 bg-white p-3 shadow-[0_1px_3px_rgba(4,12,36,0.05)] sm:p-4">
+                <div className="relative h-[320px] w-full overflow-hidden rounded-[12px] border border-[#040C24]/10 bg-[#F3F2EE] sm:h-[390px]">
+                  <LazyThreeLogo mode="hero" className="h-full w-full" />
+                  <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[#040C24]/15 bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#040C24]">
+                    Interactive 3D Mark
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="col-span-12 mt-6 lg:col-span-5 lg:mt-0">
-          <div className="pointer-events-none min-h-[180px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[620px]" />
+          {/* Hairline studio focus strip */}
+          <div className="mt-14 grid gap-6 border-t border-[#040C24]/12 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {studioPillars.map((pillar) => (
+              <div key={pillar.label}>
+                <p className="editorial-kicker text-[#4A5162]">{pillar.label}</p>
+                <p className="mt-2 font-display text-lg font-medium text-[#040C24]">
+                  {pillar.value}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <EditorialMarquee items={marqueeItems} />
+    </>
   );
 }
