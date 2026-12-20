@@ -971,7 +971,7 @@ function FAQPage() {
                 className={`min-h-[40px] rounded-[6px] border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
                   selected === cat
                     ? 'border-purple bg-purple text-white'
-                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft-soft'
+                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft'
                 }`}
               >
                 {cat}
@@ -1056,7 +1056,7 @@ function AISolutionsPage() {
                 className={`min-h-[44px] rounded-[6px] border px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
                   tab === u.id
                     ? 'border-purple bg-purple text-white'
-                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft-soft'
+                    : 'border-[#FAF9F6]/25 bg-[#181830] text-[#FAF9F6] hover:border-purple-soft'
                 }`}
               >
                 {u.label}
@@ -1139,7 +1139,7 @@ function ContactPage() {
                   <Mail className="h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.5} />
                   <AppLink
                     href={`mailto:${brand.email}`}
-                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft-soft"
+                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft"
                   >
                     {brand.email}
                   </AppLink>
@@ -1148,7 +1148,7 @@ function ContactPage() {
                   <Phone className="h-5 w-5 shrink-0 text-purple-soft" strokeWidth={1.5} />
                   <AppLink
                     href={`tel:${brand.phone.replace(/\s/g, '')}`}
-                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft-soft"
+                    className="text-[#FAF9F6] transition-colors hover:text-purple-soft"
                   >
                     {brand.phone}
                   </AppLink>
@@ -1162,7 +1162,7 @@ function ContactPage() {
                     <AppLink
                       key={item.href}
                       href={item.href}
-                      className="rounded-[6px] border border-[#FAF9F6]/25 bg-[#0D0E1F] px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:border-purple-soft hover:text-purple-soft-soft"
+                      className="rounded-[6px] border border-[#FAF9F6]/25 bg-[#0D0E1F] px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:border-purple-soft hover:text-purple-soft"
                     >
                       {item.label}
                     </AppLink>
@@ -1468,7 +1468,7 @@ function NotFoundPage() {
                 <span className="editorial-kicker text-purple-soft">{dest.label}</span>
                 <p className="editorial-body mt-3 text-[#C2C8D8]">{dest.desc}</p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6] group-hover:text-purple-soft-soft">
+              <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6] group-hover:text-purple-soft">
                 Visit {dest.label}
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </span>
