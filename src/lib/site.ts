@@ -267,6 +267,39 @@ export const caseStudies = [
     ],
   },
   {
+    slug: 'spline-communication',
+    category: 'Websites',
+    label: 'Ongoing Project · Exhibition Design & Brand Activation',
+    title: 'Spline Communication',
+    link: 'https://spline-communication.aurelis-digital.com/',
+    description:
+      'Ongoing project: a bold, high-contrast digital flagship for an exhibition design and brand activation agency specializing in immersive environments and live brand experiences.',
+    image: '/spline-cover.jpg',
+    caption: 'Spline Communication flagship hero: bold monochrome and red editorial direction showcasing exhibition design, brand activation, and immersive experiences.',
+    overview:
+      'Spline Communication designs exhibition environments, brand activations, and immersive spatial experiences. Their digital presence is being built to match the physical scale and confidence of their work, communicating creative precision the moment a prospective client lands on the page.',
+    challenge:
+      'Exhibition and experiential agencies rely heavily on visual authority. The website has to present large-format event photography alongside bold editorial typography, keep navigation concise across Work, Clients, Services, About, and Contact, and make starting a new project unmistakable on every screen.',
+    solution:
+      'We are crafting a high-contrast black, white, and signal-red editorial layout anchored by oversized geometric display typography, atmospheric event imagery, a rotating View Work action badge, and a clear Start a Project flow, paired with dedicated routes for showcasing projects, client relationships, services, and authenticated portal access.',
+    stack: [
+      'Brand Direction',
+      'UI/UX Design',
+      'React',
+      'Editorial Typography',
+      'Responsive Web',
+      'Motion',
+      'Portal Access',
+    ],
+    outcome:
+      'This is an ongoing project actively in progress at spline-communication.aurelis-digital.com, shaping a sharp studio identity online to turn exhibition design and brand activation capabilities into a cohesive digital experience built to win enquiries.',
+    stats: [
+      'Ongoing Project',
+      'High-Contrast Brand System',
+      'Client Enquiry & Portal Flow',
+    ],
+  },
+  {
     slug: 'ember-bean',
     category: 'Websites',
     label: 'Hospitality & Brand Web',
